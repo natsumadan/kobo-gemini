@@ -1,0 +1,13 @@
+/home/mm/Projects/kobo-gemini/target/debug/build/url/3050ed7ff40acc0d/out/url-3050ed7ff40acc0d.d: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/host.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/origin.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/parser.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/path_segments.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/slicing.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/quirks.rs
+
+/home/mm/Projects/kobo-gemini/target/debug/build/url/3050ed7ff40acc0d/out/liburl-3050ed7ff40acc0d.rlib: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/host.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/origin.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/parser.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/path_segments.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/slicing.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/quirks.rs
+
+/home/mm/Projects/kobo-gemini/target/debug/build/url/3050ed7ff40acc0d/out/liburl-3050ed7ff40acc0d.rmeta: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/host.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/origin.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/parser.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/path_segments.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/slicing.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/quirks.rs
+
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/lib.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/host.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/origin.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/parser.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/path_segments.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/slicing.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/url-2.5.9/src/quirks.rs:

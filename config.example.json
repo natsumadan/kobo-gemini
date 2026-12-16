@@ -1,0 +1,7 @@
+{
+  "api_key": "PASTE_YOUR_GEMINI_API_KEY_HERE",
+  "model": "gemini-3.8-flash",
+  "system_prompt": "You are a helpful, concise assistant running on a Kobo Elipsa 2E e-reader. Keep answers clear, well-structured, and easy to read on an E-Ink screen.",
+  "max_output_tokens": 1024,
+  "temperature": 0.7
+}

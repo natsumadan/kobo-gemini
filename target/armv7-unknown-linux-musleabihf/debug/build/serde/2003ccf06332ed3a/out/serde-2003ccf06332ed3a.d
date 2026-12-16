@@ -1,0 +1,14 @@
+/home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/2003ccf06332ed3a/out/serde-2003ccf06332ed3a.d: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/b52271f5883719a9/out/private.rs
+
+/home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/2003ccf06332ed3a/out/libserde-2003ccf06332ed3a.rlib: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/b52271f5883719a9/out/private.rs
+
+/home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/2003ccf06332ed3a/out/libserde-2003ccf06332ed3a.rmeta: /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/b52271f5883719a9/out/private.rs
+
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/home/mm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/b52271f5883719a9/out/private.rs:
+
+# env-dep:OUT_DIR=/home/mm/Projects/kobo-gemini/target/armv7-unknown-linux-musleabihf/debug/build/serde/b52271f5883719a9/out

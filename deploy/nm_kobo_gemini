@@ -1,0 +1,1 @@
+menu_item :main :Gemini Chat :cmd_spawn :quiet :/bin/sh /mnt/onboard/.adds/kobo-gemini/kobo-gemini.sh
