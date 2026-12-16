@@ -30,7 +30,6 @@ pub struct HitRect {
     pub y: i32,
     pub w: i32,
     pub h: i32,
-    pub label: String,
     pub action: UiAction,
 }
 
@@ -73,7 +72,31 @@ impl ChatUiState {
                 return rect.action.clone();
             }
         }
-        UiAction::None
+        // Snap to nearest hit target within 18px so small gaps between keys don't drop taps
+        let mut best: Option<(i32, &HitRect)> = None;
+        for rect in &self.hit_rects {
+            let dx = if x < rect.x {
+                rect.x - x
+            } else if x >= rect.x + rect.w {
+                x - (rect.x + rect.w - 1)
+            } else {
+                0
+            };
+            let dy = if y < rect.y {
+                rect.y - y
+            } else if y >= rect.y + rect.h {
+                y - (rect.y + rect.h - 1)
+            } else {
+                0
+            };
+            let dist_sq = dx * dx + dy * dy;
+            if dist_sq <= 18 * 18 {
+                if best.map_or(true, |(b, _)| dist_sq < b) {
+                    best = Some((dist_sq, rect));
+                }
+            }
+        }
+        best.map(|(_, r)| r.action.clone()).unwrap_or(UiAction::None)
     }
 
     pub fn render(
@@ -97,6 +120,22 @@ impl ChatUiState {
 
         self.render_header(canvas, fonts, w, model_name);
         self.render_messages(canvas, fonts, w, chat_y, chat_h, messages);
+        self.render_input_bar(canvas, fonts, w, input_y);
+        if self.show_keyboard {
+            self.render_keyboard(canvas, fonts, w, keyboard_y);
+        }
+    }
+
+    /// Fast re-render of only the input bar and keyboard (used while typing).
+    pub fn render_bottom_bar(&mut self, canvas: &mut Canvas, fonts: &Fonts) {
+        let w = canvas.width as i32;
+        let h = canvas.height as i32;
+        let kb_h = if self.show_keyboard { KEYBOARD_HEIGHT } else { 0 };
+        let keyboard_y = h - kb_h;
+        let input_y = keyboard_y - INPUT_HEIGHT;
+
+        // Keep header hit_rects, replace input/keyboard hit_rects
+        self.hit_rects.retain(|r| r.y < HEADER_HEIGHT);
         self.render_input_bar(canvas, fonts, w, input_y);
         if self.show_keyboard {
             self.render_keyboard(canvas, fonts, w, keyboard_y);
@@ -138,7 +177,6 @@ impl ChatUiState {
                 y: btn_y,
                 w: btn_w,
                 h: btn_h,
-                label: label.to_string(),
                 action,
             });
             right_x -= 10;
@@ -174,12 +212,21 @@ impl ChatUiState {
         let mut total_h = gap;
 
         for msg in messages {
-            let lines = canvas.wrap_text(&fonts.regular, font_size, &msg.text, text_max_w);
+            let display_text = if msg.role == Role::Model {
+                clean_markdown_for_eink(&msg.text)
+            } else {
+                msg.text.clone()
+            };
+            let lines = canvas.wrap_text(&fonts.regular, font_size, &display_text, text_max_w);
             let mut widest = 0;
             for l in &lines {
                 widest = widest.max(canvas.measure_text(&fonts.regular, font_size, l));
             }
-            let label = if msg.role == Role::User { "You" } else { "Gemini" };
+            let label = match msg.role {
+                Role::User => "You",
+                Role::Model => "Gemini",
+                Role::Notice => "Notice",
+            };
             widest = widest.max(canvas.measure_text(&fonts.bold, 20.0, label));
 
             let box_w = (widest + bubble_pad_x * 2).min(max_bubble_w).max(160);
@@ -323,7 +370,6 @@ impl ChatUiState {
                 y: box_y,
                 w: box_w,
                 h: box_h,
-                label: "InputBox".to_string(),
                 action: UiAction::ToggleKeyboard,
             });
         }
@@ -344,7 +390,6 @@ impl ChatUiState {
             y: box_y,
             w: send_w,
             h: box_h,
-            label: "Send".to_string(),
             action: UiAction::Send,
         });
     }
@@ -451,7 +496,6 @@ impl ChatUiState {
                     y: ry,
                     w: kw,
                     h: row_h,
-                    label,
                     action,
                 });
 
@@ -459,4 +503,24 @@ impl ChatUiState {
             }
         }
     }
+}
+
+fn clean_markdown_for_eink(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for line in text.lines() {
+        let trimmed = line.trim_start();
+        let cleaned_line = if let Some(rest) = trimmed.strip_prefix("- ").or_else(|| trimmed.strip_prefix("* ")) {
+            format!("• {}", rest)
+        } else if trimmed.starts_with('#') {
+            trimmed.trim_start_matches('#').trim_start().to_string()
+        } else {
+            line.to_string()
+        };
+        let cleaned_line = cleaned_line.replace("**", "").replace("__", "").replace('`', "");
+        if !out.is_empty() {
+            out.push('\n');
+        }
+        out.push_str(&cleaned_line);
+    }
+    out
 }
