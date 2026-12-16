@@ -31,3 +31,4 @@ The static binary will be at:
 5. Copy `deploy/nm_kobo_gemini` into `.adds/nm/kobo_gemini`.
 6. Safely eject your Kobo, connect to Wi-Fi, and tap **Gemini Chat** in the main NickelMenu!
 # kobo-gemini
+<img width="1404" height="1872" alt="screen_001" src="https://github.com/user-attachments/assets/00b6d5a4-24ca-455f-a1db-afe04253eb2d" />
