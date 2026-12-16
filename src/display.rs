@@ -180,13 +180,6 @@ impl Canvas {
         }
     }
 
-    pub fn stroke_rect(&mut self, x: i32, y: i32, w: i32, h: i32, thickness: i32, gray: u8) {
-        self.fill_rect(x, y, w, thickness, gray);
-        self.fill_rect(x, y + h - thickness, w, thickness, gray);
-        self.fill_rect(x, y, thickness, h, gray);
-        self.fill_rect(x + w - thickness, y, thickness, h, gray);
-    }
-
     pub fn draw_rounded_box(
         &mut self,
         x: i32,
@@ -319,7 +312,6 @@ impl Canvas {
                 } else {
                     if !current.is_empty() {
                         lines.push(current);
-                        current = String::new();
                     }
                     // If a single word is wider than max_width, break by character
                     if self.measure_text(font, size, word) > max_width {
@@ -366,6 +358,7 @@ pub struct KoboFramebuffer {
     mmap_len: usize,
     pub width: usize,
     pub height: usize,
+    pub rotate: u32,
     bpp: usize,
     line_length: usize,
     marker: u32,
@@ -426,6 +419,7 @@ impl KoboFramebuffer {
             mmap_len,
             width,
             height,
+            rotate: vinfo.rotate,
             bpp,
             line_length,
             marker: 1,

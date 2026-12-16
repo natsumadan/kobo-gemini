@@ -8,13 +8,16 @@ use crate::config::Config;
 pub enum Role {
     User,
     Model,
+    /// Local-only status/welcome/error notice (never sent to the Gemini API).
+    Notice,
 }
 
 impl Role {
-    pub fn as_api_str(&self) -> &'static str {
+    pub fn as_api_str(&self) -> Option<&'static str> {
         match self {
-            Role::User => "user",
-            Role::Model => "model",
+            Role::User => Some("user"),
+            Role::Model => Some("model"),
+            Role::Notice => None,
         }
     }
 }
@@ -171,13 +174,22 @@ fn build_request_payload<'a>(
         })
     };
 
-    let contents = history
+    let mut contents: Vec<ApiContent<'a>> = history
         .iter()
-        .map(|msg| ApiContent {
-            role: Some(msg.role.as_api_str()),
-            parts: vec![ApiPart { text: &msg.text }],
+        .filter_map(|msg| {
+            msg.role.as_api_str().map(|role| ApiContent {
+                role: Some(role),
+                parts: vec![ApiPart { text: &msg.text }],
+            })
         })
         .collect();
+
+    // Keep the most recent 20 turns so payloads stay fast over Kobo Wi-Fi
+    const MAX_API_TURNS: usize = 20;
+    if contents.len() > MAX_API_TURNS {
+        let drop_count = contents.len() - MAX_API_TURNS;
+        contents.drain(..drop_count);
+    }
 
     GenerateContentRequest {
         system_instruction,
